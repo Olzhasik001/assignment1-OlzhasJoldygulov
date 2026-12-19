@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "Assignment 1 - Recipes API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "recipeId", "value": "a1b2c3d4-0001-4000-8000-000000000001" }
+  ],
+  "item": [
+    {
+      "name": "GET / (info)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" }
+    },
+    {
+      "name": "GET /api/recipes (list + filter)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/recipes?difficulty=easy" }
+    },
+    {
+      "name": "POST /api/recipes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('recipeId', pm.response.json().data.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Plov\",\n  \"cuisine\": \"Uzbek\",\n  \"difficulty\": \"medium\",\n  \"cookingTime\": 90\n}"
+        },
+        "url": "{{baseUrl}}/api/recipes"
+      }
+    },
+    {
+      "name": "GET /api/recipes/:id",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/recipes/{{recipeId}}" }
+    },
+    {
+      "name": "PUT /api/recipes/:id",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Plov Deluxe\",\n  \"cuisine\": \"Uzbek\",\n  \"difficulty\": \"hard\",\n  \"cookingTime\": 120\n}"
+        },
+        "url": "{{baseUrl}}/api/recipes/{{recipeId}}"
+      }
+    },
+    {
+      "name": "PATCH /api/recipes/:id",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"cookingTime\": 100\n}" },
+        "url": "{{baseUrl}}/api/recipes/{{recipeId}}"
+      }
+    },
+    {
+      "name": "DELETE /api/recipes/:id",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/recipes/{{recipeId}}" }
+    },
+    {
+      "name": "ERROR 400 - invalid JSON",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"name\": \"Broken\", " },
+        "url": "{{baseUrl}}/api/recipes"
+      }
+    },
+    {
+      "name": "ERROR 400 - validation failed",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"difficulty\": \"impossible\",\n  \"cookingTime\": -5\n}"
+        },
+        "url": "{{baseUrl}}/api/recipes"
+      }
+    },
+    {
+      "name": "ERROR 404 - recipe not found",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/recipes/does-not-exist" }
+    },
+    {
+      "name": "ERROR 405 - method not allowed",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/recipes" }
+    }
+  ]
+}
