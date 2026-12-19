@@ -1,0 +1,11 @@
+{
+  "name": "assignment1-olzhasjoldygulov",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recipes JSON API in pure Node.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {}
+}
